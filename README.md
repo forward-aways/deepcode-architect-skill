@@ -29,7 +29,7 @@ It is not a chatbot prompt. It is a **machine-parseable, reusable, version-contr
 - **Measured, Not Guessed**: "Looks faster" and Big-O-only conclusions are rejected; performance models must state assumptions, applicability boundaries, and calibration error, and fixes ship with regression benchmarks or guards where feasible
 - **User Sovereignty**: The user holds the final decision-making power. AI only provides options and evidence, never decides for the user, and never proactively downgrades the workflow
 - **ADR Precipitation**: Forces design phase output to `.deepcode/ADR-[YYYYMMDD]-[TaskName].md` for traceability, and presents a concise summary so the user can decide without reading the full document
-- **Cross-Platform Compatible**: Natively supports OpenCode, and is compatible with Claude Code, OpenAI Codex, Cursor, Windsurf, Trae, GitHub Copilot, and other mainstream AI coding tools
+- **Cross-Platform Compatible**: Natively supports OpenCode, and is compatible with Claude Code, OpenAI Codex, Windsurf, Trae, GitHub Copilot, and other mainstream AI coding tools
 - **Language-Agnostic**: Instructions are written in English to maximize model adherence, while the AI automatically responds in the same language as your query
 - **Minimal Footprint**: Single core file, zero dependencies, ready to use out of the box
 
@@ -74,14 +74,6 @@ sed '1,/^---$/d' SKILL.md > AGENTS.md
 
 # Option 2: Use as System Prompt (copy the output to Codex system prompt)
 sed '1,/^---$/d' SKILL.md
-```
-
-### Cursor
-
-Cursor supports project-level rules. Extract the body and write it to `.cursorrules` (legacy) or a rule file under `.cursor/rules/`:
-
-```bash
-sed '1,/^---$/d' SKILL.md > .cursorrules
 ```
 
 ### Windsurf

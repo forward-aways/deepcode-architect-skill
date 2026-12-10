@@ -29,7 +29,7 @@ DeepCode Architect 是一个标准化的 AI 编程技能（Skill），强制 AI 
 - **拒绝未经验证的性能结论**：拒绝「看起来更快」和仅凭 Big-O 的结论；性能模型必须说明假设、适用边界与校准误差，修复需配套回归基准或守卫（可行时）
 - **用户主权原则**：抉择权始终在用户手中，AI 只提供方案与证据，不代替用户做决定，也不主动降级流程
 - **ADR 沉淀**：强制将设计阶段落盘为 `.deepcode/ADR-[YYYYMMDD]-[TaskName].md` 以确保决策可追溯，并在对话中给出精简复述，用户无需阅读完整文档即可决策
-- **全平台兼容**：原生支持 OpenCode，并适配 Claude Code、OpenAI Codex、Cursor、Windsurf、Trae、GitHub Copilot 等主流 AI 编程工具
+- **全平台兼容**：原生支持 OpenCode，并适配 Claude Code、OpenAI Codex、Windsurf、Trae、GitHub Copilot 等主流 AI 编程工具
 - **语言无关**：指令为英文以确保模型遵循度，但 AI 会根据你的提问语言自动切换回复语言
 - **极简资产**：仅一个核心文件，零依赖，即装即用
 
@@ -74,14 +74,6 @@ sed '1,/^---$/d' SKILL.md > AGENTS.md
 
 # 方式二：作为 System Prompt 使用（将输出内容复制到 Codex 系统提示词中）
 sed '1,/^---$/d' SKILL.md
-```
-
-### Cursor
-
-Cursor 支持项目级规则文件。提取正文后写入项目根目录的 `.cursorrules`（旧版），或写入 `.cursor/rules/` 下的规则文件：
-
-```bash
-sed '1,/^---$/d' SKILL.md > .cursorrules
 ```
 
 ### Windsurf
