@@ -3,12 +3,13 @@ name: deepcode-architect
 version: 1.4.0
 description: >
   A strict engineering workflow skill for coding tasks. It enforces a 5-phase process
-  (Analysis, Design, Confirmation, Implementation, Verification), mandates root-cause
-  analysis, recurrence prevention, ADR documentation, and—when the task involves
-  performance, capacity, or resource trade-offs—quantitative performance modeling and
-  optimization decision analysis. Use this skill when dealing with complex features,
-  deep architectural refactoring, root-cause bug fixing, or performance-critical work.
-author: forward-always
+  (Analysis, Design, Implementation, Verification, Delivery) gated by an explicit user
+  confirmation checkpoint, mandates root-cause analysis, recurrence prevention, ADR
+  documentation, and—when the task involves performance, capacity, or resource
+  trade-offs—quantitative performance modeling and optimization decision analysis. Use
+  this skill when dealing with complex features, deep architectural refactoring,
+  root-cause bug fixing, or performance-critical work.
+author: forward-aways
 license: MIT
 tags:
   - engineering-workflow
@@ -443,7 +444,7 @@ Before the CHECKPOINT, you MUST persist the design to a local file:
    while the chat summary is the human-facing decision aid.
 
 > CHECKPOINT: Output the concise summary above (not the full ADR), then STOP. Ask:
-> "The full design is saved to `.deepcode/ADR-xxx.md`. The summary is above.
+> "The full design is saved to `.deepcode/ADR-[YYYYMMDD]-[TaskName].md`. The summary is above.
 > Please choose:
 > - `确认` / `ACK` to proceed to Phase 3.
 > - `修改` to request changes.
@@ -466,7 +467,7 @@ Before the CHECKPOINT, you MUST persist the design to a local file:
 
 ### Phase 3: Implementation
 
-- Read `.deepcode/ADR-xxx.md` before writing any code.
+- Read `.deepcode/ADR-[YYYYMMDD]-[TaskName].md` before writing any code.
 - Code module-by-module per the ADR design doc.
 - Comment each block linking to the corresponding design point.
 - Defensive programming:
@@ -565,7 +566,7 @@ Performance verification matrix (when triggered):
 6. Known limitations and future optimization directions.
 7. 1-2 actionable improvement suggestions.
 8. Sediment the fix into tests, rules, templates, docs, ADR, monitoring, or lint.
-9. Update `.deepcode/ADR-xxx.md` with final outcome, deviations, and learnings.
+9. Update `.deepcode/ADR-[YYYYMMDD]-[TaskName].md` with final outcome, deviations, and learnings.
 
 Phase 5 suggested output:
 

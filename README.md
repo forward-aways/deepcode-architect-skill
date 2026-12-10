@@ -4,6 +4,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
 [![Format: YAML+MD Standard](https://img.shields.io/badge/Format-YAML%20Front%20Matter%20%2B%20MD-blue)](./SKILL.md)
+[![Version: 1.4.0](https://img.shields.io/badge/Version-1.4.0-blue)](./SKILL.md)
 
 🇬🇧 English | [🇨🇳 中文](README.zh.md)
 
@@ -11,7 +12,9 @@
 
 ## What is this?
 
-DeepCode Architect is a standardized AI coding skill that enforces a mandatory five-phase engineering workflow: **Analysis → Design → Confirmation → Implementation → Verification**, backed by mandatory **root-cause analysis, recurrence prevention, generalization-boundary validation, counterexample checks, and ADR precipitation**.
+DeepCode Architect is a standardized AI coding skill that enforces a mandatory five-phase engineering workflow: **Analysis → Design → Implementation → Verification → Delivery**. No business code is written before the design is confirmed by the user, and every task is backed by mandatory **root-cause analysis, recurrence prevention, generalization-boundary validation, counterexample checks, and ADR precipitation**.
+
+When a task involves performance, latency, throughput, capacity, resource allocation, scheduling, cost, or SLO, the workflow additionally enforces **quantitative performance modeling and optimization decision analysis** — measured baseline, bottleneck evidence, explicit objective function and constraints, quantitative candidate comparison, calibrated models, and tail-latency/saturation verification.
 
 It is not a chatbot prompt. It is a **machine-parseable, reusable, version-controlled** behavioral constitution for AI coding assistants, preventing them from skipping architectural thinking and generating low-quality code prematurely — or masking root causes with temporary patches.
 
@@ -22,8 +25,10 @@ It is not a chatbot prompt. It is a **machine-parseable, reusable, version-contr
 - **Recurrence Prevention First**: Every fix must ship a recurrence-prevention mechanism (regression tests, guards, abstraction, docs, monitoring, or lint rules)
 - **Generalization & Counterexamples**: States applicability conditions, invariants, boundaries, and counterexamples; single-case generalization is forbidden
 - **Algorithm Precision**: Complex problems get precise algorithms and data structures; quick patches *and* unjustified complexity are both rejected
+- **Performance & Optimization Analysis**: Performance-sensitive work requires a measured baseline, profiler evidence, an explicit objective function and constraints, quantitative candidate comparison, calibrated models (Little's Law, queueing theory, Amdahl/Gustafson, Zipf), and tail-latency/saturation verification
+- **Measured, Not Guessed**: "Looks faster" and Big-O-only conclusions are rejected; performance models must state assumptions, applicability boundaries, and calibration error, and fixes ship with regression benchmarks or guards where feasible
 - **User Sovereignty**: The user holds the final decision-making power. AI only provides options and evidence, never decides for the user, and never proactively downgrades the workflow
-- **ADR Precipitation**: Forces design phase output to `.deepcode/ADR-xxx.md` for traceability, and presents a concise summary so the user can decide without reading the full document
+- **ADR Precipitation**: Forces design phase output to `.deepcode/ADR-[YYYYMMDD]-[TaskName].md` for traceability, and presents a concise summary so the user can decide without reading the full document
 - **Cross-Platform Compatible**: Natively supports OpenCode, and is compatible with Claude Code, OpenAI Codex, Cursor, Windsurf, Trae, GitHub Copilot, and other mainstream AI coding tools
 - **Language-Agnostic**: Instructions are written in English to maximize model adherence, while the AI automatically responds in the same language as your query
 - **Minimal Footprint**: Single core file, zero dependencies, ready to use out of the box
@@ -34,6 +39,7 @@ It is not a chatbot prompt. It is a **machine-parseable, reusable, version-contr
 - **Complexity must be justified**: Complex solutions must explain the problem structure they match, their input domain, invariants, and evolution path
 - **Evidence over intuition**: Every conclusion needs tests, evidence, or explicit manual verification steps
 - **Sediment and evolve**: Delivery must condense the fix into tests, rules, templates, docs, ADR, monitoring, or lint
+- **Performance is a measurable target**: No baseline, no optimization; no objective function and constraints, no comparison; models must be calibrated against measurement and state where they break
 
 ## Quick Install
 
@@ -118,7 +124,7 @@ deepcode-architect-skill/
 
 ## Contributing
 
-PRs to improve the skill instructions are welcome! Please ensure modified `SKILL.md` still conforms to the YAML Front Matter + Markdown standard format and remains in English for cross-model compatibility.
+PRs to improve the skill instructions are welcome! Please ensure modified `SKILL.md` still conforms to the YAML Front Matter + Markdown standard format and remains in English for cross-model compatibility. When the skill's behavior changes, bump the `version` field in `SKILL.md` and keep both READMEs in sync.
 
 ## License
 
